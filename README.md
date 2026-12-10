@@ -18,7 +18,7 @@
 2. **Create credentials → OAuth client ID** → Application type: **Web application**
    (ถ้าถูกถามให้ตั้ง OAuth consent screen ให้เลือก External แล้วกรอกชื่อแอป/อีเมล)
 3. ที่ **Authorized JavaScript origins** ใส่ `https://<ชื่อ-GitHub-ของคุณ>.github.io`
-   (ใส่เฉพาะโดเมน ห้ามมี `/test/` ต่อท้าย) และถ้าจะทดสอบในเครื่องให้เพิ่ม `http://localhost:3000`
+   (ใส่เฉพาะโดเมน ห้ามมี `/test2/` ต่อท้าย) และถ้าจะทดสอบในเครื่องให้เพิ่ม `http://localhost:3000`
 4. คัดลอก **Client ID**
 5. ที่ GitHub repo → **Settings → Secrets and variables → Actions → Variables → New repository variable**
    ชื่อ `GOOGLE_CLIENT_ID` ค่าคือ Client ID ที่คัดลอกมา
@@ -31,7 +31,7 @@
 
 1. Settings → **Pages** → Source: **GitHub Actions**
 2. push ขึ้นสาขา `main` ระบบจะ build และ deploy ให้อัตโนมัติ (`.github/workflows/deploy.yml`)
-3. เว็บจะอยู่ที่ `https://<ชื่อ-GitHub>.github.io/test/`
+3. เว็บจะอยู่ที่ `https://<ชื่อ-GitHub>.github.io/test2/`
    (ถ้าเปลี่ยนชื่อ repo ให้แก้ `base` ใน `vite.config.ts` ให้ตรงกับชื่อ repo)
 
 ## รันในเครื่อง
