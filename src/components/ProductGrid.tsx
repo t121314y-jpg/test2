@@ -95,4 +95,82 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
               role="tab"
               aria-selected={isActive}
               onClick={() => onSelectCategory(category)}
-              className={`rounded-lg px-4 py-2 text-xs sm:text-sm
+              className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${
+                isActive
+                  ? 'bg-[#2D4A36] text-white shadow-xs'
+                  : 'bg-[#F4F1EA] text-[#3B463D] hover:bg-[#E7E2D6]'
+              }`}
+            >
+              {category}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Product Cards Grid */}
+      {products.length === 0 ? (
+        <div className="mt-10 rounded-xl border border-dashed border-[#D4CFC4] bg-[#FAF8F4] px-6 py-14 text-center">
+          <Package className="mx-auto h-10 w-10 text-[#7A857C]" aria-hidden="true" />
+          <p className="mt-3 text-base font-medium text-[#1E2620]">ไม่พบสูตรสบู่ที่ตรงกับเงื่อนไข</p>
+          <p className="mt-1 text-sm text-[#5B665D]">
+            ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่ทั้งหมดดูครับ
+          </p>
+        </div>
+      ) : (
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {products.map((product) => (
+            <article
+              key={product.id}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#E3DFD7] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div className="relative aspect-square w-full overflow-hidden bg-[#F4F1EA]">
+                <ProductImageWithFallback src={product.image} alt={product.name} />
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-4">
+                <div>
+                  <span className="inline-block rounded-md bg-[#EEF3EE] px-2.5 py-0.5 text-xs font-medium text-[#2D4A36]">
+                    {product.category}
+                  </span>
+                  <h3 className="mt-2 text-base font-semibold text-[#1E2620] line-clamp-1">
+                    {product.name}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5B665D] line-clamp-2">
+                    {product.description}
+                  </p>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[#F0ECE3] flex items-center justify-between gap-2">
+                  <span className="text-base font-bold text-[#2D4A36]">
+                    {formatCurrencyTHB(product.price)}
+                  </span>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => onOpenDetail(product)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#D4CFC4] px-2.5 py-1.5 text-xs font-medium text-[#3B463D] hover:bg-[#F4F1EA]"
+                      aria-label={`ดูรายละเอียด ${product.name}`}
+                    >
+                      <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>ดู</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onQuickAdd(product)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#2D4A36] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#233A2A]"
+                      aria-label={`เพิ่ม ${product.name} ลงตะกร้า`}
+                    >
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>หยิบ</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+};
